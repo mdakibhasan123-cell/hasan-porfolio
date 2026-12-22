@@ -204,13 +204,6 @@ export function IndexOverlay({
                 <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
               </a>
               <a
-                href={`mailto:${contact.studioEmail}`}
-                className="flex min-h-[48px] items-center justify-between gap-3 border-b border-[var(--rule)] py-3 text-[0.9375rem] text-[#E8E1D6] transition-colors duration-150 hover:bg-[#70263D] hover:px-3"
-              >
-                <span className="truncate">{contact.studioEmail}</span>
-                <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
-              </a>
-              <a
                 href={contact.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"

@@ -46,7 +46,7 @@ export function CapabilitiesSection({ capabilities }: CapabilitiesSectionProps) 
             </SectionEyebrow>
             <h2
               id="capabilities-heading"
-              className="font-display-editorial text-[var(--type-display)] leading-[0.98] text-[var(--ink)]"
+              className="font-display-editorial text-[18.37px] leading-[0.98] text-[var(--ink)]"
             >
               {capabilities.headingLine1}
               <br />
@@ -65,17 +65,25 @@ export function CapabilitiesSection({ capabilities }: CapabilitiesSectionProps) 
           {capabilities.clusters.map((cluster) => (
             <li
               key={cluster.number}
-              className="cap-reveal group grid grid-cols-12 items-baseline gap-4 py-7 md:py-9 transition-colors duration-150 hover:bg-[#70263D] hover:px-4"
+              className="cap-reveal group grid grid-cols-12 items-start md:items-baseline gap-4 py-8 md:py-10 transition-colors duration-150 hover:bg-[#70263D] hover:px-4"
             >
               <span className="col-span-2 md:col-span-1 font-index text-[0.8125rem] text-[#70263D] group-hover:text-[#E8E1D6]">
                 {cluster.number}
               </span>
-              <span className="col-span-10 md:col-span-9 font-display-editorial text-[clamp(1.6rem,3.4vw,2.75rem)] leading-[1.08] text-[var(--ink)] group-hover:text-[#E8E1D6]">
+              <span className="col-span-10 md:col-span-6 font-display-editorial text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.08] text-[var(--ink)] group-hover:text-[#E8E1D6]">
                 {cluster.label}
               </span>
-              <span className="hidden md:block md:col-span-2 text-right font-index text-[0.75rem] uppercase tracking-[0.1em] text-[var(--ink-muted)] group-hover:text-[#E8E1D6]/85">
-                Discipline
-              </span>
+              <ul className="col-span-10 col-start-3 md:col-span-5 md:col-start-8 flex flex-wrap gap-x-5 gap-y-2 pt-1 md:pt-0 text-[var(--type-caption)] leading-[1.5] text-[var(--ink-muted)] group-hover:text-[#E8E1D6]/88">
+                {cluster.items.map((item) => (
+                  <li key={item} className="inline-flex items-baseline gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 shrink-0 bg-[#70263D] group-hover:bg-[#E8E1D6]"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>

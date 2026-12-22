@@ -60,7 +60,7 @@ export function AboutSection({ about }: AboutSectionProps) {
               </SectionEyebrow>
               <h2
                 id="about-heading"
-                className="font-display-editorial text-[var(--type-display)] leading-[0.98] text-[var(--ink)]"
+                className="font-display-editorial text-[18.37px] leading-[0.98] text-[var(--ink)]"
               >
                 {about.headingLine1}
                 <br />
@@ -70,19 +70,27 @@ export function AboutSection({ about }: AboutSectionProps) {
               </h2>
             </div>
 
-            <div className="about-reveal border-t border-[var(--rule)] pt-8 space-y-6 prose-measure">
-              <p className="font-display-editorial text-[clamp(1.3rem,2vw,1.65rem)] leading-[1.36] text-[var(--ink)]">
+            <div className="about-reveal border-t border-[var(--rule)] pt-8 space-y-6">
+              <p className="font-display-editorial text-[var(--type-h2)] leading-[25.8px] text-[var(--ink)] max-w-[34ch]">
                 {about.leadParagraph}
               </p>
 
-              {about.paragraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="text-[var(--type-body)] leading-[1.72] text-[var(--ink-muted)]"
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <div className="space-y-5 prose-measure">
+                {about.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className={
+                      index === about.paragraphs.length - 1
+                        ? "font-display-editorial italic text-[var(--type-lead)] leading-[1.45] text-[#70263D]"
+                        : index === 0
+                          ? "font-display text-[var(--type-body)] leading-[1.72] text-[var(--ink-muted)]"
+                          : "text-[var(--type-body)] leading-[1.72] text-[var(--ink-muted)]"
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
 
             {/* Founder Signature */}

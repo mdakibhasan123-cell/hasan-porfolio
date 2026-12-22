@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, List, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { SafeMedia } from "@/src/components/ui/SafeMedia";
 import { SectionEyebrow } from "@/src/components/ui/SectionEyebrow";
 import { gsap, MOTION, useBroadsheetMotion } from "@/src/lib/motion";
@@ -9,13 +9,12 @@ interface FieldworkArchiveSectionProps {
   fieldwork: FieldworkConfig;
 }
 
-type ArchiveView = "plates" | "ledger";
-
 /**
- * Spatial Darkroom Fieldwork Archive (Obsidian #141416).
+ * Spatial Darkroom Real Experience Archive (Obsidian #141416) — Ledger Only.
  * Preserves all 12 original photographs, exact captions, and 3 categories.
- * Provides interactive filtering, Plates / Ledger dual view with desktop hover preview,
- * and a native accessible <dialog> fullscreen lightbox with keyboard traversal.
+ * Renders dominant, uncropped (object-contain) photography alongside the hairline
+ * ledger on desktop and full-width uncropped previews on mobile/tablet, plus
+ * a native accessible <dialog> fullscreen lightbox with keyboard traversal.
  */
 export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -24,7 +23,6 @@ export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionPr
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const [filter, setFilter] = useState<FieldworkCategory>("all");
-  const [view, setView] = useState<ArchiveView>("plates");
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeImage, setActiveImage] = useState<number | null>(null);
 
@@ -37,6 +35,11 @@ export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionPr
         .filter((item) => filter === "all" || item.category === filter),
     [fieldwork.items, filter],
   );
+
+  // Reset hover preview when filter changes so sticky preview always matches active category
+  useEffect(() => {
+    setHoveredIndex(null);
+  }, [filter]);
 
   useBroadsheetMotion(sectionRef, () => {
     gsap.from(".archive-reveal", {
@@ -93,8 +96,10 @@ export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionPr
   };
 
   const activePhoto = activeImage !== null ? fieldwork.items[activeImage] : null;
-  const previewPhoto =
-    hoveredIndex !== null ? fieldwork.items[hoveredIndex] : visiblePhotos[0] ?? null;
+  const previewItem =
+    hoveredIndex !== null && visiblePhotos.some((p) => p.originalIndex === hoveredIndex)
+      ? visiblePhotos.find((p) => p.originalIndex === hoveredIndex) ?? visiblePhotos[0]
+      : visiblePhotos[0] ?? null;
 
   return (
     <section
@@ -113,7 +118,7 @@ export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionPr
             </SectionEyebrow>
             <h2
               id="fieldwork-heading"
-              className="font-display-editorial text-[var(--type-display)] leading-[0.98] text-[#E8E1D6]"
+              className="font-display-editorial text-[18.37px] leading-[0.98] text-[#E8E1D6]"
             >
               {fieldwork.headingLine1}
               <br />
@@ -127,8 +132,8 @@ export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionPr
           </p>
         </div>
 
-        {/* Filter & View Mode Toolbar */}
-        <div className="archive-reveal flex flex-col md:flex-row md:items-center justify-between gap-4 py-6 border-b border-[var(--rule)]">
+        {/* Category Filter Bar */}
+        <div className="archive-reveal flex flex-wrap items-center gap-2 py-6 border-b border-[var(--rule)]">
           <div
             role="group"
             aria-label="Filter fieldwork photographs"
@@ -159,90 +164,15 @@ export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionPr
               );
             })}
           </div>
-
-          {/* Dual View Toggle: Plates | Ledger */}
-          <div
-            role="group"
-            aria-label="Archive display view"
-            className="inline-flex self-start md:self-auto border border-[var(--rule-strong)]"
-          >
-            <button
-              type="button"
-              onClick={() => setView("plates")}
-              aria-pressed={view === "plates"}
-              className={`inline-flex min-h-[40px] items-center gap-2 px-4 py-2 font-index text-[0.75rem] uppercase tracking-[0.08em] whitespace-nowrap transition-colors duration-150 cursor-pointer ${
-                view === "plates"
-                  ? "bg-[#E8E1D6] text-[#141416]"
-                  : "text-[#E8E1D6]/80 hover:text-[#E8E1D6]"
-              }`}
-            >
-              <LayoutGrid size={14} aria-hidden="true" />
-              <span>Plates</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setView("ledger")}
-              aria-pressed={view === "ledger"}
-              className={`inline-flex min-h-[40px] items-center gap-2 px-4 py-2 font-index text-[0.75rem] uppercase tracking-[0.08em] border-l border-[var(--rule-strong)] whitespace-nowrap transition-colors duration-150 cursor-pointer ${
-                view === "ledger"
-                  ? "bg-[#E8E1D6] text-[#141416]"
-                  : "text-[#E8E1D6]/80 hover:text-[#E8E1D6]"
-              }`}
-            >
-              <List size={14} aria-hidden="true" />
-              <span>Ledger</span>
-            </button>
-          </div>
         </div>
 
-        {/* PLATES VIEW */}
-        {view === "plates" ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 pt-10">
-            {visiblePhotos.map((item) => (
-              <figure key={item.src} className="group flex flex-col">
-                <button
-                  type="button"
-                  onClick={(e) => openLightbox(item.originalIndex, e.currentTarget)}
-                  aria-label={`Open ${item.title} photograph`}
-                  className="text-left flex flex-col w-full cursor-pointer"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden border border-[var(--rule)] bg-[#141416] transition-colors duration-200 group-hover:border-[#E8E1D6]/60">
-                    <SafeMedia
-                      src={item.src}
-                      alt={`${item.title} — ${item.description}`}
-                      fallbackLabel={item.title}
-                      loading="lazy"
-                      containerClassName="w-full h-full"
-                      className="w-full h-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <figcaption className="flex flex-col gap-1.5 pt-4 pb-4 border-b border-[var(--rule)]">
-                    <div className="flex items-center justify-between gap-3 font-index text-[0.75rem] uppercase tracking-[0.08em] text-[#E8E1D6]/70">
-                      <span className="truncate">
-                        {String(item.originalIndex + 1).padStart(2, "0")} · {item.label}
-                      </span>
-                      <ArrowUpRight
-                        size={14}
-                        aria-hidden="true"
-                        className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </div>
-                    <h3 className="font-display-editorial text-[var(--type-card)] leading-[1.16] text-[#E8E1D6]">
-                      {item.title}
-                    </h3>
-                    <p className="text-[var(--type-caption)] leading-[1.58] text-[#E8E1D6]/78">
-                      {item.description}
-                    </p>
-                  </figcaption>
-                </button>
-              </figure>
-            ))}
-          </div>
-        ) : (
-          /* LEDGER VIEW (Brutalist ruled index with desktop sticky preview) */
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 pt-4">
-            <div className="lg:col-span-8 divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
-              {visiblePhotos.map((item) => (
+        {/* LEDGER VIEW — Dominant Full-View Photography (object-contain) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-12 pt-6">
+          {/* Ruled Index Ledger */}
+          <div className="lg:col-span-6 divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
+            {visiblePhotos.map((item) => {
+              const isPreviewed = previewItem?.originalIndex === item.originalIndex;
+              return (
                 <button
                   key={item.src}
                   type="button"
@@ -250,53 +180,81 @@ export function FieldworkArchiveSection({ fieldwork }: FieldworkArchiveSectionPr
                   onFocus={() => setHoveredIndex(item.originalIndex)}
                   onClick={(e) => openLightbox(item.originalIndex, e.currentTarget)}
                   aria-label={`Open ${item.title} photograph`}
-                  className="group w-full grid grid-cols-12 items-baseline gap-4 py-5 px-2 text-left transition-colors duration-150 hover:bg-[#70263D] cursor-pointer"
+                  className={`group w-full flex flex-col gap-4 py-6 px-2.5 text-left transition-colors duration-150 hover:bg-[#70263D] cursor-pointer ${
+                    isPreviewed ? "lg:bg-[#70263D]/30" : ""
+                  }`}
                 >
-                  <span className="col-span-2 sm:col-span-1 font-index text-[0.75rem] text-[#E8E1D6]/70 group-hover:text-[#E8E1D6]">
-                    {String(item.originalIndex + 1).padStart(2, "0")}
-                  </span>
-                  <div className="col-span-8 sm:col-span-7 space-y-1">
-                    <span className="block font-display-editorial text-[1.35rem] leading-tight text-[#E8E1D6]">
-                      {item.title}
+                  {/* Full-view uncropped photograph visible inline on mobile & tablet */}
+                  <div className="lg:hidden w-full border border-[var(--rule)] bg-[#0E0E10] p-2">
+                    <div className="flex items-center justify-center h-[280px] sm:h-[360px] w-full">
+                      <SafeMedia
+                        src={item.src}
+                        alt={`${item.title} — ${item.description}`}
+                        fallbackLabel={item.title}
+                        loading="lazy"
+                        containerClassName="w-full h-full flex items-center justify-center"
+                        className="max-h-full max-w-full w-auto h-auto object-contain"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="w-full grid grid-cols-12 items-baseline gap-3">
+                    <span className="col-span-2 sm:col-span-1 font-index text-[0.75rem] text-[#E8E1D6]/70 group-hover:text-[#E8E1D6]">
+                      {String(item.originalIndex + 1).padStart(2, "0")}
                     </span>
-                    <span className="block text-[0.875rem] text-[#E8E1D6]/72 group-hover:text-[#E8E1D6]/90">
-                      {item.description}
+                    <div className="col-span-9 sm:col-span-10 space-y-1.5">
+                      <span className="block font-display-editorial text-[clamp(1.25rem,1.8vw,1.5rem)] leading-tight text-[#E8E1D6]">
+                        {item.title}
+                      </span>
+                      <span className="block text-[0.875rem] leading-[1.58] text-[#E8E1D6]/76 group-hover:text-[#E8E1D6]/92">
+                        {item.description}
+                      </span>
+                      <span className="block pt-1 font-index text-[var(--type-meta)] uppercase tracking-[0.08em] text-[#E8E1D6]/62 group-hover:text-[#E8E1D6]/85">
+                        {item.label}
+                      </span>
+                    </div>
+                    <span className="col-span-1 flex justify-end text-[#E8E1D6]/70 group-hover:text-[#E8E1D6]">
+                      <ArrowUpRight size={16} aria-hidden="true" />
                     </span>
                   </div>
-                  <span className="hidden sm:block sm:col-span-3 font-index text-[var(--type-meta)] uppercase tracking-[0.08em] text-[#E8E1D6]/68 group-hover:text-[#E8E1D6] truncate text-right">
-                    {item.label}
-                  </span>
-                  <span className="col-span-2 sm:col-span-1 flex justify-end text-[#E8E1D6]/70 group-hover:text-[#E8E1D6]">
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
                 </button>
-              ))}
-            </div>
-
-            {/* Sticky Preview Plate (Desktop) */}
-            {previewPhoto && (
-              <aside className="hidden lg:flex lg:col-span-4 lg:sticky lg:top-[calc(var(--header-height)+2rem)] flex-col gap-3 pt-4">
-                <div className="aspect-[4/3] w-full overflow-hidden border border-[var(--rule-strong)] bg-[#141416]">
-                  <SafeMedia
-                    src={previewPhoto.src}
-                    alt={previewPhoto.title}
-                    fallbackLabel={previewPhoto.title}
-                    containerClassName="w-full h-full"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-2.5">
-                  <span className="font-display-editorial text-[1.2rem] text-[#E8E1D6] truncate">
-                    {previewPhoto.title}
-                  </span>
-                  <span className="font-index text-[0.75rem] text-[#E8E1D6]/70 shrink-0">
-                    {previewPhoto.label}
-                  </span>
-                </div>
-              </aside>
-            )}
+              );
+            })}
           </div>
-        )}
+
+          {/* Dominant Sticky Preview Plate (Desktop) — Full Uncropped Image */}
+          {previewItem && (
+            <aside className="hidden lg:flex lg:col-span-6 lg:sticky lg:top-[calc(var(--header-height)+2rem)] flex-col gap-4 pt-2">
+              <button
+                type="button"
+                onClick={(e) => openLightbox(previewItem.originalIndex, e.currentTarget)}
+                aria-label={`Inspect ${previewItem.title} in fullscreen viewer`}
+                className="group flex w-full items-center justify-center border border-[var(--rule-strong)] bg-[#0E0E10] p-4 min-h-[420px] h-[58svh] max-h-[620px] transition-colors duration-200 hover:border-[#E8E1D6]/70 cursor-pointer"
+              >
+                <SafeMedia
+                  src={previewItem.src}
+                  alt={`${previewItem.title} — ${previewItem.description}`}
+                  fallbackLabel={previewItem.title}
+                  containerClassName="w-full h-full flex items-center justify-center"
+                  className="max-h-full max-w-full w-auto h-auto object-contain"
+                />
+              </button>
+              <div className="space-y-1.5 border-b border-[var(--rule)] pb-4">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-display-editorial text-[1.4rem] leading-snug text-[#E8E1D6]">
+                    {previewItem.title}
+                  </span>
+                  <span className="font-index text-[0.75rem] uppercase tracking-[0.08em] text-[#E8E1D6]/72 shrink-0">
+                    {String(previewItem.originalIndex + 1).padStart(2, "0")} · {previewItem.label}
+                  </span>
+                </div>
+                <p className="text-[0.875rem] leading-[1.6] text-[#E8E1D6]/76">
+                  {previewItem.description}
+                </p>
+              </div>
+            </aside>
+          )}
+        </div>
       </div>
 
       {/* Native Accessible Fullscreen Lightbox */}

@@ -11,10 +11,9 @@ interface DarkroomHelixProps {
 
 /**
  * Refined Spatial Darkroom Helix Installation.
- * Preserves all 8 original vertical personal frames in an 8-plane GPU-composited
- * CSS 3D cylindrical arc driven by GSAP ScrollTrigger — zero 64-slice DOM bloat,
- * zero external CDN defaults, zero duplicate navigation.
- * Automatically renders a calm static 8-frame contact sheet under reduced motion.
+ * Displays 7 unique vertical personal frames (02.webp – 08.webp) in a GPU-composited
+ * CSS 3D cylindrical arc driven by GSAP ScrollTrigger — zero individual photo headings.
+ * Automatically renders a calm static 7-frame contact sheet under reduced motion.
  */
 export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -75,7 +74,7 @@ export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
         progressBarRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
 
-      // Position all 8 portrait planes along a gentle descending/ascending 3D helix
+      // Position all portrait planes along a gentle descending/ascending 3D helix
       let closestIdx = 0;
       let closestZ = -Infinity;
 
@@ -83,14 +82,14 @@ export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
         const card = cardRefs.current[i];
         if (!card) continue;
 
-        const baseAngleDeg = (i / count) * 360;
+        const baseAngleDeg = (i / Math.max(count, 1)) * 360;
         const angleDeg = baseAngleDeg - totalRotation;
         const angleRad = (angleDeg * Math.PI) / 180;
 
         const x = Math.sin(angleRad) * radius;
         const z = Math.cos(angleRad) * radius;
         // Subtle vertical helix sine rise across the scroll arc
-        const helixOffset = ((i / (count - 1)) - 0.5) * 2;
+        const helixOffset = count > 1 ? ((i / (count - 1)) - 0.5) * 2 : 0;
         const y = (helixOffset * 0.55 + Math.sin(angleRad) * 0.14) * verticalSpread + (0.5 - progress) * 70;
 
         // Depth-weighted scale and opacity (front frames razor sharp, rear frames recede)
@@ -141,7 +140,7 @@ export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
 
   const activeFrame = frames[activeIndex] ?? frames[0];
 
-  // Calm static 8-frame contact-sheet fallback for prefers-reduced-motion users
+  // Calm static 7-frame contact-sheet fallback for prefers-reduced-motion users
   if (reduced) {
     return (
       <section
@@ -162,23 +161,19 @@ export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 pt-10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 pt-10">
             {frames.map((frame) => (
               <figure key={frame.src} className="group flex flex-col">
                 <div className="aspect-[3/4] w-full overflow-hidden border border-[var(--rule)] bg-[#141416]">
                   <SafeMedia
                     src={frame.src}
-                    alt={`${frame.title} — Md. Akib Hasan`}
-                    fallbackLabel={frame.title}
+                    alt={`${frame.title}`}
+                    fallbackLabel={`Frame ${frame.index}`}
                     loading="lazy"
                     containerClassName="w-full h-full"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
-                <figcaption className="flex items-baseline justify-between gap-2 pt-3 border-b border-[var(--rule)] pb-2 font-index text-[var(--type-caption)] text-[var(--ink-muted)]">
-                  <span className="truncate">{frame.title}</span>
-                  <span className="shrink-0">{frame.index} / {String(frames.length).padStart(2, "0")}</span>
-                </figcaption>
               </figure>
             ))}
           </div>
@@ -221,7 +216,7 @@ export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
             </span>
           </div>
 
-          {/* 8-Plane CSS 3D Cylindrical Helix Ring */}
+          {/* 7-Plane CSS 3D Cylindrical Helix Ring */}
           <div
             ref={ringRef}
             className="relative h-full w-full"
@@ -255,25 +250,21 @@ export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
                   <div className="aspect-[3/4] w-full overflow-hidden bg-[#141416]">
                     <SafeMedia
                       src={frame.src}
-                      alt={`${frame.title} — Md. Akib Hasan`}
-                      fallbackLabel={frame.title}
+                      alt={frame.title}
+                      fallbackLabel={`Frame ${frame.index}`}
                       loading="eager"
                       draggable={false}
                       containerClassName="w-full h-full"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
-                  <figcaption className="flex items-center justify-between gap-2 pt-1.5 px-0.5 font-index text-[var(--type-meta)] uppercase tracking-[0.06em] text-[#E8E1D6]/82">
-                    <span className="truncate">{frame.title}</span>
-                    <span className="shrink-0">{frame.index}</span>
-                  </figcaption>
                 </figure>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Bottom Darkroom Frame Scrubber & Progress Hairline */}
+        {/* Bottom Darkroom Progress Hairline */}
         <div className="relative z-20 border-t border-[var(--rule)] bg-[#141416]/90 backdrop-blur-xs">
           <div className="h-[2px] w-full bg-[#E8E1D6]/12 overflow-hidden">
             <div
@@ -282,15 +273,10 @@ export function DarkroomHelix({ frames, greeting, name }: DarkroomHelixProps) {
               style={{ transform: "scaleX(0)" }}
             />
           </div>
-          <div className="editorial-container-wide flex items-center justify-between gap-6 py-3.5">
-            <div className="flex items-baseline gap-4 min-w-0">
-              <span className="font-index text-[0.75rem] text-[#E8E1D6] shrink-0">
-                {activeFrame.index} / {String(frames.length).padStart(2, "0")}
-              </span>
-              <span className="font-display-editorial text-[1.05rem] text-[#E8E1D6] truncate">
-                {activeFrame.title}
-              </span>
-            </div>
+          <div className="editorial-container-wide flex items-center justify-end py-3.5">
+            <span className="font-index text-[0.75rem] text-[#E8E1D6]/85 shrink-0">
+              {activeFrame.index} / {String(frames.length).padStart(2, "0")}
+            </span>
           </div>
         </div>
       </div>

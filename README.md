@@ -10,19 +10,17 @@ Designed in a **Tactile Broadsheet × Spatial Darkroom** hybrid direction using 
 
 | Index | Section | Surface Polarity |
 | --- | --- | --- |
-| 00 | Broadsheet Hero & Masthead | Limestone |
-| 00.B | Spatial Darkroom Helix (8 personal frames, GPU CSS 3D + reduced-motion contact sheet) | Obsidian |
+| 00 | Full-Bleed Cinematic Hero (Skippable `ATTENTION. STRATEGY. IMPACT.` intro + `MD. AKIB HASAN` masthead) | Obsidian |
+| — | Spatial Darkroom Helix (7 personal frames, GPU CSS 3D + reduced-motion contact sheet) | Obsidian |
 | 01 | About / Personal Identity | Limestone |
-| 02 | Bugichugi Studio (Creative Agency) | Black Cherry |
-| 03 | Venture Ecosystem (Bugichugi Studio & Bugichugi POS product) | Limestone |
-| 04 | Selected Projects & Case Study Monograph Viewer (6 projects) | Limestone / Obsidian Modal |
-| 05 | Fieldwork Archive (12 photographs, 3 categories, Plates/Ledger toggle, `<dialog>` lightbox) | Obsidian |
-| 06 | Career Timeline (3 roles) | Limestone |
-| 07 | Methodology (Research → Strategy → Execution → Growth) | Black Cherry |
-| 08 | Capabilities (5 capability clusters) | Limestone |
-| 09 | Field Notes (In Development) | Limestone |
-| 10 | Education & Credentials (BBA IUB, 3 certifications, 2 languages) | Limestone |
-| 11 | Contact Room (Direct WhatsApp inquiry form + Colophon) | Obsidian |
+| 02 | Bugichugi Studio & Bugichugi POS (Equal-weight agency & product spotlight) | Black Cherry |
+| 03 | Real Experience Archive (12 photographs, 3 categories, Ledger-only with `object-contain` framing, `<dialog>` lightbox) | Obsidian |
+| 04 | Career Timeline (3 roles) | Limestone |
+| 05 | Methodology (Research → Strategy → Execution → Growth) | Black Cherry |
+| 06 | Capabilities (5 evidence-verified capability clusters) | Limestone |
+| 07 | Thought Leadership (`IN DEVELOPMENT`) | Limestone |
+| 08 | Education & Credentials (BBA IUB, 3 certifications, 2 languages) | Limestone |
+| 09 | Contact Room (Direct WhatsApp inquiry form + Colophon) | Obsidian |
 
 ---
 
@@ -61,11 +59,11 @@ The Contact Room form uses zero third-party backend services, zero API keys, and
 
 ```text
 ├── public/
-│   ├── assets/             # 23 original verified portfolio images (unmodified)
+│   ├── assets/             # All 23 original verified portfolio images + uploaded full-bleed hero
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── src/
-│   ├── components/         # 13 exhibition chapters, Header, Index, Monograph, ui/SafeMedia
+│   ├── components/         # Exhibition chapters, Header, Index, ui/SafeMedia
 │   ├── data/
 │   │   ├── portfolio.config.ts   # Active typed content configuration
 │   │   └── portfolio.ts          # Migrated original reference backup
@@ -97,4 +95,4 @@ The Contact Room form uses zero third-party backend services, zero API keys, and
 
 - All 23 original images in `public/assets/` are preserved unmodified.
 - No Google Forms, Google Apps Script, Three.js, or external telemetry libraries are included.
-- Reduced motion (`prefers-reduced-motion: reduce`) automatically replaces the 3D Helix scroll stage with a calm static 8-frame contact sheet and disables animated transitions.
+- Reduced motion (`prefers-reduced-motion: reduce`) automatically replaces the 3D Helix scroll stage with a calm static 7-frame contact sheet and disables animated transitions.

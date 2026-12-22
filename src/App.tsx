@@ -5,8 +5,6 @@ import { CinematicHero } from "@/src/components/CinematicHero";
 import { DarkroomHelix } from "@/src/components/DarkroomHelix";
 import { AboutSection } from "@/src/components/AboutSection";
 import { StudioSection } from "@/src/components/StudioSection";
-import { VenturesSection } from "@/src/components/VenturesSection";
-import { SelectedProjectsSection } from "@/src/components/SelectedProjectsSection";
 import { FieldworkArchiveSection } from "@/src/components/FieldworkArchiveSection";
 import { ExperienceSection } from "@/src/components/ExperienceSection";
 import { MethodologySection } from "@/src/components/MethodologySection";
@@ -118,10 +116,6 @@ export default function App() {
         <AboutSection about={portfolioConfig.about} />
 
         <StudioSection studio={portfolioConfig.studio} />
-
-        <VenturesSection ventures={portfolioConfig.ventures} />
-
-        <SelectedProjectsSection projects={portfolioConfig.projects} />
 
         <FieldworkArchiveSection fieldwork={portfolioConfig.fieldwork} />
 

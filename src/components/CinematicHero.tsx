@@ -572,7 +572,7 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
       id="home"
       ref={sectionRef}
       data-surface="obsidian"
-      aria-label="Md. Akib Hasan — Attention. Strategy. Impact."
+      aria-label="Md. Akib Hasan — Founder, Creative Director & Marketing Professional"
       className="relative w-full h-[100vh] min-h-[100svh] overflow-hidden bg-[#141416] text-[#E8E1D6] select-none"
     >
       {/* Layer 1: Always-present Full-Bleed CSS Background Fallback (instant first paint) */}
@@ -643,67 +643,47 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
 
       {/* Layer 5: Foreground Editorial Typography (Left on Desktop, Lower Third on Mobile — Never Covers Face) */}
       <div className="relative z-20 w-full h-full flex flex-col justify-end md:justify-between pt-[var(--header-height)] pb-7 md:pb-10">
-        <div className="hidden md:flex editorial-container-wide items-center justify-between pt-5">
-          <p
-            className={`font-index text-[var(--type-meta)] uppercase tracking-[0.18em] text-[#E8E1D6]/82 transition-all duration-700 ${
-              textVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-            }`}
-          >
-            MD. AKIB HASAN
-          </p>
-        </div>
+        <div className="hidden md:block pt-2" aria-hidden="true" />
 
         <div className="editorial-container-wide flex flex-col justify-end md:my-auto">
-          <div className="w-full max-w-[30rem] md:max-w-[27rem] lg:max-w-[31rem] xl:max-w-[35rem] space-y-4 md:space-y-5">
-            {/* Mobile Identity Label */}
-            <p
-              className={`md:hidden font-index text-[var(--type-meta)] uppercase tracking-[0.18em] text-[#E8E1D6]/85 transition-all duration-700 ${
-                textVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-              }`}
-            >
-              MD. AKIB HASAN
-            </p>
-
-            {/* Oversized Masked Kinetic Display Typography */}
+          <div className="w-full max-w-[30rem] md:max-w-[27rem] lg:max-w-[31rem] xl:max-w-[35rem] space-y-4 md:space-y-5 translate-y-2 md:translate-y-12 lg:translate-y-16">
+            {/* Monumental Editorial Masthead H1 */}
             <h1 className="font-display-editorial font-medium uppercase leading-[0.89] tracking-[-0.03em] text-[#F2ECE2]">
               <span className="block overflow-hidden">
                 <span
-                  className={`block text-[clamp(2.65rem,9.8vw,3.45rem)] md:text-[clamp(3.35rem,5.4vw,5.4rem)] transition-transform duration-700 ease-[var(--ease-editorial)] ${
+                  className={`block text-[clamp(2.55rem,9.2vw,3.45rem)] md:text-[clamp(3.15rem,5.1vw,5.15rem)] transition-transform duration-700 ease-[var(--ease-editorial)] ${
                     textVisible ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
-                  ATTENTION.
+                  MD.
                 </span>
               </span>
               <span className="block overflow-hidden">
                 <span
-                  className={`block text-[clamp(2.65rem,9.8vw,3.45rem)] md:text-[clamp(3.35rem,5.4vw,5.4rem)] transition-transform duration-700 delay-100 ease-[var(--ease-editorial)] ${
+                  className={`block text-[clamp(2.55rem,9.2vw,3.45rem)] md:text-[clamp(3.15rem,5.1vw,5.15rem)] transition-transform duration-700 delay-100 ease-[var(--ease-editorial)] ${
                     textVisible ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
-                  STRATEGY.
+                  AKIB
                 </span>
               </span>
               <span className="block overflow-hidden">
                 <span
-                  className={`block italic font-normal text-[clamp(2.65rem,9.8vw,3.45rem)] md:text-[clamp(3.35rem,5.4vw,5.4rem)] text-[#E8E1D6] transition-transform duration-700 delay-200 ease-[var(--ease-editorial)] ${
+                  className={`block italic font-normal text-[clamp(2.55rem,9.2vw,3.45rem)] md:text-[clamp(3.15rem,5.1vw,5.15rem)] text-[#E8E1D6] transition-transform duration-700 delay-200 ease-[var(--ease-editorial)] ${
                     textVisible ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
-                  IMPACT<span className="text-[#70263D]">.</span>
+                  HASAN<span className="text-[#70263D]">.</span>
                 </span>
               </span>
             </h1>
 
-            {/* Role & Tagline */}
+            {/* Tagline */}
             <div
-              className={`space-y-2 border-t border-[#E8E1D6]/26 pt-4 transition-all duration-700 delay-300 ${
+              className={`border-t border-[#E8E1D6]/26 pt-4 transition-all duration-700 delay-300 ${
                 textVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              <p className="font-index text-[var(--type-meta)] uppercase tracking-[0.16em] text-[#E8E1D6]/90">
-                FOUNDER &amp; CREATIVE DIRECTOR
-              </p>
               <p className="font-display-editorial text-[clamp(1.125rem,1.5vw,1.375rem)] leading-[1.3] text-[#F2ECE2]">
                 Building Brands. Creating Experiences. Driving Growth.
               </p>
@@ -726,14 +706,14 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
               }`}
             >
               <a
-                href="#work"
+                href="#fieldwork"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate("work", "Work");
+                  onNavigate("fieldwork", "Real Experience");
                 }}
                 className="inline-flex min-h-[46px] items-center gap-3 bg-[#E8E1D6] px-5 py-3 text-[0.875rem] font-semibold tracking-[0.02em] text-[#141416] whitespace-nowrap transition-colors duration-150 hover:bg-[#70263D] hover:text-[#E8E1D6]"
               >
-                <span>View selected work</span>
+                <span>Explore real experience</span>
                 <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
               </a>
 
@@ -756,15 +736,6 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
             </div>
           </div>
         </div>
-
-        {/* Bottom Quiet Cue Strip */}
-        <div
-          className={`hidden md:flex editorial-container-wide items-center justify-between gap-6 border-t border-[#E8E1D6]/18 pt-4 font-index text-[var(--type-meta)] uppercase tracking-[0.12em] text-[#E8E1D6]/68 transition-opacity duration-700 delay-500 ${
-            textVisible ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <span>Move cursor across frame to reveal</span>
-        </div>
       </div>
 
       {/* Layer 6: Signature <2.6s Cinematic Shutter & Focus Opening */}
@@ -785,20 +756,26 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
             style={{ transform: shutterOpen ? "scaleY(0)" : "scaleY(1)" }}
           />
 
-          {/* Camera Focus Reticle */}
+          {/* Opening Intro Sequence: ATTENTION. STRATEGY. IMPACT. (Only in intro) */}
           <div
-            className={`relative z-10 flex flex-col items-center gap-4 transition-all duration-300 ${
-              shutterOpen ? "opacity-0 scale-110" : "opacity-100 scale-100"
+            className={`relative z-10 flex flex-col items-center gap-6 px-6 text-center transition-all duration-400 ${
+              shutterOpen ? "opacity-0 scale-105" : "opacity-100 scale-100"
             }`}
           >
-            <div className="relative h-24 w-24">
-              <span className="absolute left-0 top-0 h-5 w-5 border-l border-t border-[#E8E1D6]/85" />
-              <span className="absolute right-0 top-0 h-5 w-5 border-r border-t border-[#E8E1D6]/85" />
-              <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[#E8E1D6]/85" />
-              <span className="absolute bottom-0 right-0 h-5 w-5 border-b border-r border-[#E8E1D6]/85" />
-              <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 bg-[#70263D]" />
+            <div className="relative flex flex-col items-center justify-center px-8 py-7 sm:px-12 sm:py-9">
+              <span className="absolute left-0 top-0 h-5 w-5 border-l border-t border-[#E8E1D6]/80" />
+              <span className="absolute right-0 top-0 h-5 w-5 border-r border-t border-[#E8E1D6]/80" />
+              <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[#E8E1D6]/80" />
+              <span className="absolute bottom-0 right-0 h-5 w-5 border-b border-r border-[#E8E1D6]/80" />
+              <p className="font-display-editorial font-medium uppercase leading-[0.94] tracking-[-0.025em] text-[#F2ECE2] text-[clamp(2rem,6vw,4.25rem)]">
+                <span className="block">ATTENTION.</span>
+                <span className="block">STRATEGY.</span>
+                <span className="block italic font-normal text-[#E8E1D6]">
+                  IMPACT<span className="text-[#70263D]">.</span>
+                </span>
+              </p>
             </div>
-            <span className="font-index text-[0.6875rem] uppercase tracking-[0.2em] text-[#E8E1D6]/80">
+            <span className="font-index text-[0.6875rem] uppercase tracking-[0.2em] text-[#E8E1D6]/75">
               {introPhase === "focus" ? "AF · Focusing" : "Locked"}
             </span>
           </div>

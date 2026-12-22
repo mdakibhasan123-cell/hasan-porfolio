@@ -1,4 +1,4 @@
-import { fieldwork as sourceFieldwork, projects as sourceProjects } from "@/src/data/portfolio";
+import { fieldwork as sourceFieldwork } from "@/src/data/portfolio";
 import type { CredentialItem, PortfolioConfig } from "@/src/types/portfolio";
 
 const educationItems: readonly CredentialItem[] = [
@@ -35,15 +35,15 @@ const credentialItems: readonly CredentialItem[] = [
 
 /**
  * Single source of truth for the AKIB HASAN portfolio.
- * Every factual string, date, project, credential, link and asset path is
- * migrated verbatim from mdakibhasan123-cell/akibhasan.
+ * Every factual string, date, credential, link and asset path is verified
+ * against the original source data.
  */
 export const portfolioConfig: PortfolioConfig = {
   defaultTheme: "broadsheet",
 
   identity: {
     fullName: "Md. Akib Hasan",
-    wordmark: "AKIB HASAN",
+    wordmark: "MD. AKIB HASAN",
     monogram: "AH",
     role: "Founder & Creative Director",
     tagline: "Building Brands. Creating Experiences. Driving Growth.",
@@ -54,24 +54,22 @@ export const portfolioConfig: PortfolioConfig = {
   headerPrimaryLinks: [
     { index: "01", label: "About", id: "about" },
     { index: "02", label: "Studio", id: "studio" },
-    { index: "04", label: "Work", id: "work" },
-    { index: "05", label: "Archive", id: "fieldwork" },
-    { index: "11", label: "Contact", id: "contact" },
+    { index: "03", label: "Experience", id: "fieldwork" },
+    { index: "06", label: "Capabilities", id: "capabilities" },
+    { index: "09", label: "Contact", id: "contact" },
   ],
 
   navigation: [
     { index: "00", label: "Home", id: "home" },
     { index: "01", label: "About", id: "about" },
-    { index: "02", label: "Studio", id: "studio" },
-    { index: "03", label: "Ventures", id: "ventures" },
-    { index: "04", label: "Work", id: "work" },
-    { index: "05", label: "Fieldwork", id: "fieldwork" },
-    { index: "06", label: "Experience", id: "experience" },
-    { index: "07", label: "Methodology", id: "methodology" },
-    { index: "08", label: "Capabilities", id: "capabilities" },
-    { index: "09", label: "Field Notes", id: "insights" },
-    { index: "10", label: "Credentials", id: "credentials" },
-    { index: "11", label: "Contact", id: "contact" },
+    { index: "02", label: "Bugichugi Studio", id: "studio" },
+    { index: "03", label: "Real Experience", id: "fieldwork" },
+    { index: "04", label: "Experience", id: "experience" },
+    { index: "05", label: "Methodology", id: "methodology" },
+    { index: "06", label: "Capabilities", id: "capabilities" },
+    { index: "07", label: "Thought Leadership", id: "insights" },
+    { index: "08", label: "Education", id: "credentials" },
+    { index: "09", label: "Contact", id: "contact" },
   ],
 
   hero: {
@@ -83,22 +81,21 @@ export const portfolioConfig: PortfolioConfig = {
     },
     lead: "Bangladesh-based marketing professional, founder and creative director working across branding, trade marketing, digital growth and business development.",
     primaryCta: {
-      label: "Explore Selected Work",
-      href: "#work",
+      label: "Explore real experience",
+      href: "#fieldwork",
     },
     secondaryCta: {
       label: "Let's collaborate",
       href: "#contact",
     },
     helixFrames: [
-      { src: "/assets/hero-akib.webp", title: "Founder portrait", index: "01" },
-      { src: "/assets/personal/02.webp", title: "Professional portrait", index: "02" },
-      { src: "/assets/personal/03.webp", title: "Personal moment", index: "03" },
-      { src: "/assets/personal/04.webp", title: "Field visit", index: "04" },
-      { src: "/assets/personal/05.webp", title: "Campus moment", index: "05" },
-      { src: "/assets/personal/06.webp", title: "Professional moment", index: "06" },
-      { src: "/assets/personal/07.webp", title: "Community visit", index: "07" },
-      { src: "/assets/personal/08.webp", title: "Graduation", index: "08" },
+      { src: "/assets/personal/02.webp", title: "Md. Akib Hasan — Portrait 01", index: "01" },
+      { src: "/assets/personal/03.webp", title: "Md. Akib Hasan — Portrait 02", index: "02" },
+      { src: "/assets/personal/04.webp", title: "Md. Akib Hasan — Portrait 03", index: "03" },
+      { src: "/assets/personal/05.webp", title: "Md. Akib Hasan — Portrait 04", index: "04" },
+      { src: "/assets/personal/06.webp", title: "Md. Akib Hasan — Portrait 05", index: "05" },
+      { src: "/assets/personal/07.webp", title: "Md. Akib Hasan — Portrait 06", index: "06" },
+      { src: "/assets/personal/08.webp", title: "Md. Akib Hasan — Portrait 07", index: "07" },
     ],
   },
 
@@ -113,11 +110,10 @@ export const portfolioConfig: PortfolioConfig = {
       indexLabel: "01 / THE PERSON",
     },
     leadParagraph:
-      "I’m Md. Akib Hasan, a marketing professional and entrepreneur with an academic background in Marketing and Human Resource Management.",
+      "I’m Md. Akib Hasan, a marketing professional and entrepreneur with an academic background in Marketing. My experience spans trade marketing, modern trade, retail execution, brand activation, digital marketing, branding, and business development.",
     paragraphs: [
-      "My professional journey spans trade marketing, modern trade, retail execution, brand activation, digital marketing, branding and business development.",
-      "Alongside my corporate experience, I founded Bugichugi Studio to explore the intersection of creativity, branding and business growth. I enjoy understanding business challenges, studying consumer behaviour, developing strategic ideas and turning them into practical solutions.",
-      "I believe meaningful work comes from combining research, creativity, commercial understanding and consistent execution. My approach: Research. Strategy. Execution. Growth.",
+      "Alongside corporate and trade work, I founded Bugichugi Studio to connect creative direction, brand systems, and measurable commercial growth. I focus on diagnosing business bottlenecks, decoding consumer behaviour, and turning strategy into disciplined market execution.",
+      "Research. Strategy. Execution. Growth.",
     ],
     signatureName: "Md. Akib Hasan",
     signatureRole: "Founder & Creative Director",
@@ -127,16 +123,17 @@ export const portfolioConfig: PortfolioConfig = {
     sectionNumber: "02",
     eyebrow: "ENTREPRENEURSHIP",
     name: "Bugichugi",
-    nameEmphasis: "Studio.",
+    nameEmphasis: "Studio",
+    divisionNote: "Creative Agency",
     logo: {
       src: "/assets/bugichugi-logo.png",
       alt: "Bugichugi Studio logo",
     },
     headline: "Where brands and creators grow together.",
     description:
-      "Bugichugi Studio is a creative production and digital growth agency working across brand development, creative direction, digital marketing, influencer collaborations and business development.",
+      "An independent creative growth studio uniting brand strategy, content production, creator partnerships, and digital growth to turn creative chaos into measurable momentum.",
     website: {
-      label: "Discover the studio",
+      label: "Discover Bugichugi Studio",
       href: "https://bugichugistudio.com/",
     },
     socials: [
@@ -173,64 +170,28 @@ export const portfolioConfig: PortfolioConfig = {
         description: "Brand positioning, identity and business development.",
       },
     ],
-  },
-
-  ventures: {
-    sectionNumber: "03",
-    eyebrow: "VENTURE ECOSYSTEM",
-    headingLine1: "Ideas becoming",
-    headingEmphasis: "independent ventures.",
-    intro: "Selected initiatives within the wider Bugichugi ecosystem.",
-    items: [
-      {
-        number: "01",
-        divisionLabel: "01 / CREATIVE AGENCY",
-        title: "Bugichugi",
-        titleEmphasis: "Studio",
-        image: {
-          src: "/assets/bugichugi-logo.png",
-          alt: "Bugichugi Studio logo",
-        },
-        description:
-          "Creative production and digital growth agency working across branding, content, digital marketing, creator collaborations and business development.",
-        statusLabel: "ACTIVE AGENCY",
-        link: {
-          label: "Explore studio",
-          href: "https://bugichugistudio.com/",
-        },
+    pos: {
+      eyebrow: "PRODUCT · BUGICHUGI STUDIO",
+      name: "Bugichugi",
+      nameEmphasis: "POS",
+      image: {
+        src: "/assets/bugichugi-pos-cover.webp",
+        alt: "Bugichugi POS interface",
       },
-      {
-        number: "02",
-        divisionLabel: "02 / PRODUCT · BUGICHUGI STUDIO",
-        title: "Bugichugi",
-        titleEmphasis: "POS",
-        image: {
-          src: "/assets/bugichugi-pos-cover.webp",
-          alt: "Bugichugi POS product interface",
-        },
-        description:
-          "Bugichugi POS is a product within Bugichugi Studio, supporting billing, sales, inventory and reporting.",
-        statusLabel: "PRODUCT OF BUGICHUGI STUDIO",
-        link: {
-          label: "Explore Bugichugi POS",
-          href: "https://bugichugi-pos.vercel.app/",
-        },
+      headline: "Built for practical retail operations.",
+      description:
+        "Supporting billing, sales, inventory and reporting for growing retail businesses within one streamlined workspace.",
+      relationshipNote:
+        "Bugichugi Studio is the creative agency. Bugichugi POS is a product developed within Bugichugi Studio.",
+      website: {
+        label: "Explore Bugichugi POS",
+        href: "https://bugichugi-pos.vercel.app/",
       },
-    ],
-  },
-
-  projects: {
-    sectionNumber: "04",
-    eyebrow: "SELECTED PROJECTS",
-    headingLine1: "Ideas, translated",
-    headingEmphasis: "into experience.",
-    intro:
-      "A selection of projects and professional experience across branding, creative direction, digital marketing and trade marketing. Contributions are outlined without implying unverified outcomes.",
-    items: sourceProjects,
+    },
   },
 
   fieldwork: {
-    sectionNumber: "05",
+    sectionNumber: "03",
     eyebrow: "REAL EXPERIENCE",
     headingLine1: "Out there, where",
     headingEmphasis: "brands meet people.",
@@ -246,7 +207,7 @@ export const portfolioConfig: PortfolioConfig = {
   },
 
   experience: {
-    sectionNumber: "06",
+    sectionNumber: "04",
     eyebrow: "CAREER",
     headingLine1: "Built close",
     headingEmphasis: "to the market.",
@@ -293,7 +254,7 @@ export const portfolioConfig: PortfolioConfig = {
   },
 
   methodology: {
-    sectionNumber: "07",
+    sectionNumber: "05",
     eyebrow: "METHODOLOGY",
     headingLine1: "From understanding",
     headingEmphasis: "to meaningful impact.",
@@ -326,36 +287,81 @@ export const portfolioConfig: PortfolioConfig = {
   },
 
   capabilities: {
-    sectionNumber: "08",
+    sectionNumber: "06",
     eyebrow: "CAPABILITIES",
     headingLine1: "Core disciplines",
     headingEmphasis: "in practice.",
     intro:
       "Five core areas spanning brand strategy, creative direction, digital growth, retail execution and creator-led business development.",
     clusters: [
-      { number: "01", label: "Branding & Strategy" },
-      { number: "02", label: "Creative Direction & Content" },
-      { number: "03", label: "Digital Marketing & Growth" },
-      { number: "04", label: "Trade Marketing & Modern Trade" },
-      { number: "05", label: "Business Development & Creator Marketing" },
+      {
+        number: "01",
+        label: "Branding & Strategy",
+        items: [
+          "Brand Positioning",
+          "Brand Identity Development",
+          "Marketing Strategy",
+          "Brand Communication",
+        ],
+      },
+      {
+        number: "02",
+        label: "Creative Direction & Content",
+        items: [
+          "Creative Direction",
+          "Creative Concept Development",
+          "Content Strategy",
+          "Visual Communication",
+        ],
+      },
+      {
+        number: "03",
+        label: "Digital Marketing & Growth",
+        items: [
+          "Digital Marketing Planning",
+          "Social Media Optimisation & Content",
+          "Audience Engagement",
+        ],
+      },
+      {
+        number: "04",
+        label: "Trade Marketing & Modern Trade",
+        items: [
+          "Retail Execution",
+          "POSM & Visibility",
+          "Brand Activation",
+          "In-store Marketing",
+        ],
+      },
+      {
+        number: "05",
+        label: "Business Development & Partnerships",
+        items: [
+          "Business Development",
+          "Creator Collaboration",
+          "Client Acquisition & Communication",
+          "Business Partnerships",
+        ],
+      },
     ],
   },
 
   insights: {
-    sectionNumber: "09",
+    sectionNumber: "07",
     eyebrow: "THOUGHT LEADERSHIP",
-    headingLine1: "Field notes",
-    headingEmphasis: "& perspectives.",
-    lead: "A space for practical observations from the work of building brands, working with creators and understanding markets.",
-    description:
-      "Future notes will explore branding and marketing, the creator economy, entrepreneurship and creative thinking. Articles will be added here as they are written and ready to publish.",
-    statusLabel: "FIELD NOTES — IN DEVELOPMENT",
+    heading: "Thought Leadership",
+    lead: "Ideas shaped by practice.",
+    paragraphs: [
+      "A space for practical insights drawn from building brands, developing campaigns, working with creators and understanding markets.",
+      "Future articles will explore brand strategy, marketing, the creator economy, entrepreneurship and creative thinking. New perspectives will be published here as they are developed and ready to share.",
+    ],
+    statusLabel: "IN DEVELOPMENT",
   },
 
   education: educationItems,
 
   credentials: {
-    sectionNumber: "10",
+    sectionNumber: "08",
     eyebrow: "EDUCATION & RECOGNITION",
     headingLine1: "Curiosity is part",
     headingEmphasis: "of the craft.",
@@ -366,7 +372,7 @@ export const portfolioConfig: PortfolioConfig = {
   },
 
   contact: {
-    sectionNumber: "11",
+    sectionNumber: "09",
     eyebrow: "OPEN TO PROFESSIONAL & CREATIVE OPPORTUNITIES",
     headingLine1: "Let's build something",
     headingEmphasis: "meaningful.",
@@ -374,12 +380,11 @@ export const portfolioConfig: PortfolioConfig = {
       "I welcome conversations about brand development, creative collaboration, marketing opportunities and business partnerships.",
     availabilityLabel: "OPEN TO PROFESSIONAL & CREATIVE OPPORTUNITIES",
     primaryEmail: "mdakibhasan123@gmail.com",
-    studioEmail: "hello.bugichugistudio@gmail.com",
     whatsappNumber: "8801973566276",
     whatsappUrl:
       "https://wa.me/8801973566276?text=Hello%20Akib%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20connect.",
     whatsappLabel: "WhatsApp",
-    linkedinUrl: "https://www.linkedin.com/in/md-akib-hasan",
+    linkedinUrl: "https://www.linkedin.com/in/md-akib-hasan-/",
     facebookUrl: "https://www.facebook.com/share/1MQqiHastw/?mibextid=wwXIfr",
     instagramUrl: "https://www.instagram.com/bugichugi_studio",
     inquiryTypes: [
@@ -392,8 +397,6 @@ export const portfolioConfig: PortfolioConfig = {
     formSubmitLabel: "Continue on WhatsApp",
     formSuccessMessage:
       "WhatsApp has been prepared with your inquiry. Please review the message and press Send inside WhatsApp to complete it.",
-    formDisclaimer:
-      "Submitting opens WhatsApp with your details pre-filled so you can review and send the message yourself. Your inquiry is not delivered until you send it in WhatsApp.",
   },
 
   seo: {

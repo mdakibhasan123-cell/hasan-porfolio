@@ -43,7 +43,7 @@ export function CredentialsSection({ credentials }: CredentialsSectionProps) {
             </SectionEyebrow>
             <h2
               id="credentials-heading"
-              className="font-display-editorial text-[var(--type-display-compact)] leading-[0.98] text-[var(--ink)]"
+              className="font-display-editorial text-[18.37px] leading-[0.98] text-[var(--ink)]"
             >
               {credentials.headingLine1}
               <br />

@@ -178,7 +178,7 @@ export function ContactSection({ contact, identity }: ContactSectionProps) {
                 </SectionEyebrow>
                 <h2
                   id="contact-heading"
-                  className="font-display-editorial text-[var(--type-display)] leading-[0.96] text-[#E8E1D6]"
+                  className="font-display-editorial text-[18.37px] leading-[0.96] text-[#E8E1D6]"
                 >
                   {contact.headingLine1}
                   <br />
@@ -199,17 +199,6 @@ export function ContactSection({ contact, identity }: ContactSectionProps) {
                   <span className="inline-flex items-center gap-3 min-w-0">
                     <Mail size={16} aria-hidden="true" className="shrink-0" />
                     <span className="truncate">{contact.primaryEmail}</span>
-                  </span>
-                  <ArrowUpRight size={15} aria-hidden="true" className="shrink-0" />
-                </a>
-
-                <a
-                  href={`mailto:${contact.studioEmail}`}
-                  className="group flex min-h-[54px] items-center justify-between gap-4 border-b border-[var(--rule)] px-1 py-3.5 text-[0.95rem] text-[#E8E1D6] transition-colors duration-150 hover:bg-[#70263D] hover:px-3"
-                >
-                  <span className="inline-flex items-center gap-3 min-w-0">
-                    <Mail size={16} aria-hidden="true" className="shrink-0" />
-                    <span className="truncate">{contact.studioEmail}</span>
                   </span>
                   <ArrowUpRight size={15} aria-hidden="true" className="shrink-0" />
                 </a>
@@ -482,7 +471,6 @@ export function ContactSection({ contact, identity }: ContactSectionProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--rule)] pt-6 font-index text-[0.75rem] uppercase tracking-[0.08em] text-[#E8E1D6]/70">
             <span>© {new Date().getFullYear()} {identity.copyrightHolder}</span>
-            <span>{identity.location}</span>
             <a
               href="#home"
               className="inline-flex items-center gap-1.5 text-[#E8E1D6] transition-opacity duration-150 hover:opacity-75"

@@ -45,7 +45,7 @@ export function MethodologySection({ methodology }: MethodologySectionProps) {
           </SectionEyebrow>
           <h2
             id="methodology-heading"
-            className="font-display-editorial text-[var(--type-display)] leading-[0.98] text-[#E8E1D6] max-w-[18ch]"
+            className="font-display-editorial text-[18.37px] leading-[0.98] text-[#E8E1D6] max-w-[18ch]"
           >
             {methodology.headingLine1}
             <br />

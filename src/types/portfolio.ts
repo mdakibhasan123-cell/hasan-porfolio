@@ -73,11 +73,29 @@ export interface StudioService {
   readonly description: string;
 }
 
+export interface StudioPosConfig {
+  readonly eyebrow: string;
+  readonly name: string;
+  readonly nameEmphasis: string;
+  readonly image: {
+    readonly src: string;
+    readonly alt: string;
+  };
+  readonly headline: string;
+  readonly description: string;
+  readonly relationshipNote: string;
+  readonly website: {
+    readonly label: string;
+    readonly href: string;
+  };
+}
+
 export interface StudioConfig {
   readonly sectionNumber: string;
   readonly eyebrow: string;
   readonly name: string;
   readonly nameEmphasis: string;
+  readonly divisionNote: string;
   readonly logo: {
     readonly src: string;
     readonly alt: string;
@@ -90,50 +108,7 @@ export interface StudioConfig {
   };
   readonly socials: readonly SocialLink[];
   readonly services: readonly StudioService[];
-}
-
-export interface VentureItem {
-  readonly number: string;
-  readonly divisionLabel: string;
-  readonly title: string;
-  readonly titleEmphasis: string;
-  readonly image: {
-    readonly src: string;
-    readonly alt: string;
-  };
-  readonly description: string;
-  readonly statusLabel: string;
-  readonly link: {
-    readonly label: string;
-    readonly href: string;
-  };
-}
-
-export interface VenturesConfig {
-  readonly sectionNumber: string;
-  readonly eyebrow: string;
-  readonly headingLine1: string;
-  readonly headingEmphasis: string;
-  readonly intro: string;
-  readonly items: readonly VentureItem[];
-}
-
-export interface ProjectItem {
-  readonly title: string;
-  readonly category: string;
-  readonly image: string | null;
-  readonly intro: string;
-  readonly role: string;
-  readonly experience: string;
-}
-
-export interface ProjectsConfig {
-  readonly sectionNumber: string;
-  readonly eyebrow: string;
-  readonly headingLine1: string;
-  readonly headingEmphasis: string;
-  readonly intro: string;
-  readonly items: readonly ProjectItem[];
+  readonly pos: StudioPosConfig;
 }
 
 export interface FieldworkItem {
@@ -193,6 +168,7 @@ export interface MethodologyConfig {
 export interface CapabilityCluster {
   readonly number: string;
   readonly label: string;
+  readonly items: readonly string[];
 }
 
 export interface CapabilitiesConfig {
@@ -207,10 +183,9 @@ export interface CapabilitiesConfig {
 export interface InsightsConfig {
   readonly sectionNumber: string;
   readonly eyebrow: string;
-  readonly headingLine1: string;
-  readonly headingEmphasis: string;
+  readonly heading: string;
   readonly lead: string;
-  readonly description: string;
+  readonly paragraphs: readonly string[];
   readonly statusLabel: string;
 }
 
@@ -238,7 +213,6 @@ export interface ContactConfig {
   readonly intro: string;
   readonly availabilityLabel: string;
   readonly primaryEmail: string;
-  readonly studioEmail: string;
   readonly whatsappNumber: string;
   readonly whatsappUrl: string;
   readonly whatsappLabel: string;
@@ -248,7 +222,6 @@ export interface ContactConfig {
   readonly inquiryTypes: readonly string[];
   readonly formSubmitLabel: string;
   readonly formSuccessMessage: string;
-  readonly formDisclaimer: string;
 }
 
 export interface SeoConfig {
@@ -275,8 +248,6 @@ export interface PortfolioConfig {
   readonly hero: HeroConfig;
   readonly about: AboutConfig;
   readonly studio: StudioConfig;
-  readonly ventures: VenturesConfig;
-  readonly projects: ProjectsConfig;
   readonly fieldwork: FieldworkConfig;
   readonly experience: ExperienceConfig;
   readonly methodology: MethodologyConfig;
