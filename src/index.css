@@ -1,1 +1,421 @@
 @import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+ * Tailwind v4 Theme Mapping
+ * -------------------------------------------------------------------------- */
+@theme {
+  /* Approved Core Pigments */
+  --color-obsidian: #141416;
+  --color-limestone: #e8e1d6;
+  --color-cherry: #70263d;
+
+  /* Semantic Surface & Ink Bridges */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-rule: var(--rule);
+
+  /* Strict 2 + 1 Font System */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Zero-Radius Architectural Framing */
+  --radius-none: 0px;
+  --radius-card: 0px;
+  --radius-frame: 0px;
+
+  /* Layout Widths */
+  --container-editorial: 90rem;
+  --container-content: 80rem;
+  --container-measure: 65ch;
+
+  /* Reference Breakpoints */
+  --breakpoint-xs: 26.25rem;  /* 420px */
+  --breakpoint-sm: 40rem;     /* 640px */
+  --breakpoint-md: 48rem;     /* 768px */
+  --breakpoint-lg: 64rem;     /* 1024px */
+  --breakpoint-xl: 80rem;     /* 1280px */
+  --breakpoint-2xl: 90rem;    /* 1440px */
+}
+
+/* --------------------------------------------------------------------------
+ * Root Design Tokens (Brand Constants + Scale + Motion)
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Core Approved Palette — Single Source of Truth */
+  --obsidian: #141416;
+  --limestone: #e8e1d6;
+  --cherry: #70263d;
+
+  /* Architectural Hairline Rules */
+  --rule-on-limestone: rgba(20, 20, 22, 0.16);
+  --rule-on-limestone-strong: rgba(20, 20, 22, 0.32);
+  --rule-on-obsidian: rgba(232, 225, 214, 0.18);
+  --rule-on-obsidian-strong: rgba(232, 225, 214, 0.36);
+  --rule-on-cherry: rgba(232, 225, 214, 0.24);
+  --rule-on-cherry-strong: rgba(232, 225, 214, 0.44);
+
+  /* Accessible Muted Ink Variants (WCAG AA compliant against parent surface) */
+  --ink-muted-on-limestone: rgba(20, 20, 22, 0.72);
+  --ink-muted-on-obsidian: rgba(232, 225, 214, 0.74);
+  --ink-muted-on-cherry: rgba(232, 225, 214, 0.84);
+
+  /* Responsive Typography Scale (Fluid clamp() — Editorial Broadsheet Hierarchy) */
+  --type-masthead: clamp(3.125rem, 9.8vw, 8.5rem);          /* 50px → 136px (Hero name) */
+  --type-hero: clamp(2.65rem, 6vw, 5.5rem);                 /* 42.4px → 88px */
+  --type-display: clamp(2.4375rem, 5.1vw, 4.75rem);         /* 39px → 76px (Main section h2) */
+  --type-display-compact: clamp(2.375rem, 4.5vw, 4.125rem); /* 38px → 64.8px @1440px (max 66px) */
+  --type-brand: clamp(1.9375rem, 3.4vw, 3.25rem);           /* 31px → 49px @1440px (max 52px) */
+  --type-h2: clamp(1.8125rem, 2.75vw, 2.75rem);             /* 29px → 39.6px @1440px (max 44px) */
+  --type-h3: clamp(1.75rem, 2.55vw, 2.375rem);              /* 28px → 36.7px @1440px (max 38px) */
+  --type-card: clamp(1.375rem, 1.8vw, 1.75rem);             /* 22px → 28px (Dense grid/ledger titles) */
+  --type-lead: clamp(1.125rem, 1.4vw, 1.375rem);            /* 18px → 22px */
+  --type-body: clamp(0.9375rem, 0.28vw + 0.87rem, 1.0625rem); /* 15px → 17px */
+  --type-small: 0.875rem;                                   /* 14px */
+  --type-nav: clamp(0.8125rem, 0.1vw + 0.79rem, 0.90625rem);/* 13px → 14.5px */
+  --type-caption: clamp(0.75rem, 0.12vw + 0.72rem, 0.84375rem); /* 12px → 13.5px */
+  --type-meta: clamp(0.6875rem, 0.06vw + 0.675rem, 0.75rem);/* 11px → 12px */
+  --type-micro: 0.6875rem;                                  /* 11px minimum floor */
+
+  /* Line Heights & Tracking */
+  --leading-masthead: 0.88;
+  --leading-display: 0.96;
+  --leading-heading: 1.08;
+  --leading-lead: 1.5;
+  --leading-body: 1.68;
+  --tracking-tight: -0.035em;
+  --tracking-display: -0.024em;
+  --tracking-optical-dark: 0.01em;
+  --tracking-meta: 0.09em;
+
+  /* Spacing Scale (Editorial Rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-section: clamp(4.5rem, 9vw, 8.5rem);
+  --space-gutter: clamp(1.25rem, 4vw, 4.5rem);
+
+  /* Layout Metrics */
+  --header-height: 4.25rem;
+  --container-max: 80rem;
+  --container-wide: 90rem;
+  --measure-prose: 65ch;
+  --hairline: 1px;
+
+  /* Motion Timing & Easing Tokens */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-editorial: 620ms;
+  --duration-curtain: 840ms;
+
+  /* Default Surface Tokens (overridden by data-theme & data-surface) */
+  --canvas: var(--limestone);
+  --surface: var(--limestone);
+  --ink: var(--obsidian);
+  --ink-muted: var(--ink-muted-on-limestone);
+  --accent: var(--cherry);
+  --accent-ink: var(--limestone);
+  --rule: var(--rule-on-limestone);
+  --rule-strong: var(--rule-on-limestone-strong);
+  --focus-ring: var(--cherry);
+
+  /* Font Stacks */
+  --font-family-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-family-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Rendering Defaults */
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------------------------------------------------
+ * Extensible Theme Presets
+ * Swap `data-theme` on <html> to re-skin the entire template cleanly.
+ * -------------------------------------------------------------------------- */
+
+/* Preset 1 (Default): Tactile Broadsheet — Limestone archival ground */
+:root,
+[data-theme="broadsheet"] {
+  --canvas: var(--limestone);
+  --surface: var(--limestone);
+  --ink: var(--obsidian);
+  --ink-muted: var(--ink-muted-on-limestone);
+  --accent: var(--cherry);
+  --accent-ink: var(--limestone);
+  --rule: var(--rule-on-limestone);
+  --rule-strong: var(--rule-on-limestone-strong);
+  --focus-ring: var(--cherry);
+  color-scheme: light;
+}
+
+/* Preset 2: Spatial Darkroom — Obsidian screening ground */
+[data-theme="darkroom"] {
+  --canvas: var(--obsidian);
+  --surface: var(--obsidian);
+  --ink: var(--limestone);
+  --ink-muted: var(--ink-muted-on-obsidian);
+  --accent: var(--cherry);
+  --accent-ink: var(--limestone);
+  --rule: var(--rule-on-obsidian);
+  --rule-strong: var(--rule-on-obsidian-strong);
+  --focus-ring: var(--limestone);
+  color-scheme: dark;
+}
+
+/* Preset 3: Monolithic Monograph — Stark architectural restraint */
+[data-theme="monolith"] {
+  --canvas: var(--obsidian);
+  --surface: var(--obsidian);
+  --ink: var(--limestone);
+  --ink-muted: var(--ink-muted-on-obsidian);
+  --accent: var(--limestone);
+  --accent-ink: var(--obsidian);
+  --rule: var(--rule-on-obsidian);
+  --rule-strong: var(--rule-on-obsidian-strong);
+  --focus-ring: var(--limestone);
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+ * Room Polarity Overrides (Section-level Exhibition Chapters)
+ * Enforces hard contrast rule: Black Cherry ALWAYS carries Limestone ink.
+ * -------------------------------------------------------------------------- */
+[data-surface="limestone"] {
+  --canvas: var(--limestone);
+  --surface: var(--limestone);
+  --ink: var(--obsidian);
+  --ink-muted: var(--ink-muted-on-limestone);
+  --accent: var(--cherry);
+  --accent-ink: var(--limestone);
+  --rule: var(--rule-on-limestone);
+  --rule-strong: var(--rule-on-limestone-strong);
+  --focus-ring: var(--cherry);
+  background-color: var(--canvas);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+[data-surface="obsidian"] {
+  --canvas: var(--obsidian);
+  --surface: var(--obsidian);
+  --ink: var(--limestone);
+  --ink-muted: var(--ink-muted-on-obsidian);
+  --accent: var(--cherry);
+  --accent-ink: var(--limestone);
+  --rule: var(--rule-on-obsidian);
+  --rule-strong: var(--rule-on-obsidian-strong);
+  --focus-ring: var(--limestone);
+  background-color: var(--canvas);
+  color: var(--ink);
+  letter-spacing: var(--tracking-optical-dark);
+}
+
+[data-surface="cherry"] {
+  /* HARD CONTRAST RULE: Limestone ink strictly enforced on Black Cherry. */
+  --canvas: var(--cherry);
+  --surface: var(--cherry);
+  --ink: var(--limestone);
+  --ink-muted: var(--ink-muted-on-cherry);
+  --accent: var(--limestone);
+  --accent-ink: var(--cherry);
+  --rule: var(--rule-on-cherry);
+  --rule-strong: var(--rule-on-cherry-strong);
+  --focus-ring: var(--limestone);
+  background-color: var(--canvas);
+  color: var(--ink);
+  letter-spacing: var(--tracking-optical-dark);
+}
+
+/* --------------------------------------------------------------------------
+ * Base Document Rules
+ * -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-family-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-family-sans);
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-family-display);
+    text-wrap: balance;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background-color: var(--cherry);
+    color: var(--limestone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Architectural Utilities (Zero gradients, zero rounded cards)
+ * -------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--obsidian);
+  color: var(--limestone);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-meta);
+  transform: translateY(-120%);
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.font-display-editorial {
+  font-family: var(--font-family-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.font-index {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-meta);
+}
+
+.rule-t {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.rule-b {
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.rule-x {
+  border-left: var(--hairline) solid var(--rule);
+  border-right: var(--hairline) solid var(--rule);
+}
+
+.rule-all {
+  border: var(--hairline) solid var(--rule);
+}
+
+.editorial-container {
+  width: min(var(--container-max), calc(100% - 2 * var(--space-gutter)));
+  margin-inline: auto;
+}
+
+.editorial-container-wide {
+  width: min(var(--container-wide), calc(100% - 2 * var(--space-gutter)));
+  margin-inline: auto;
+}
+
+.prose-measure {
+  max-width: var(--measure-prose);
+}
+
+/* --------------------------------------------------------------------------
+ * Cinematic Hero Keyframes (Compositor-only, paused by reduced motion)
+ * -------------------------------------------------------------------------- */
+@keyframes mic-pulse-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.mic-pulse-ring {
+  animation: mic-pulse-ring 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes shutter-flash-pulse {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.shutter-flash-pulse {
+  animation: shutter-flash-pulse 420ms ease-out forwards;
+}
+
+/* --------------------------------------------------------------------------
+ * Reduced Motion Compliance
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-editorial: 0.01ms;
+    --duration-curtain: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
